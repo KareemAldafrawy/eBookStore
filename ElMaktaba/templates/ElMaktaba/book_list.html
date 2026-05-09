@@ -1,0 +1,37 @@
+{% extends 'ElMaktaba/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h2>Available Books</h2>
+        <hr>
+    </div>
+
+    {% for book in books %}
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" class="card-img-top" alt="{{ book.title }}" style="height: 300px; object-fit: cover;">
+            {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center text-white" style="height: 300px;">
+                    No Image
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <p class="card-text text-muted">by {{ book.author }}</p>
+                <h6 class="text-primary">${{ book.price }}</h6>
+                <p class="small text-muted mb-1">Category: {{ book.category.name|default:"Uncategorized" }}</p>
+            </div>
+            <div class="card-footer bg-white border-top-0">
+                <button class="btn btn-outline-dark w-100">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center">
+        <p class="text-muted">No books currently available in the catalog. Go to the admin panel to add some!</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
